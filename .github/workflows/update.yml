@@ -1,1 +1,9 @@
 
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 5,17 * * *"
+  push:
+    branches:
+      - main
+
