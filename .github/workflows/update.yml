@@ -1,9 +1,58 @@
+name: Aggiorna orari BUS 230
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 5,17 * * *"
+    - cron: '15 5,17 * * *'
   push:
-    branches:
-      - main
+    branches: [main]
+    paths:
+      - '.github/workflows/update.yml'
+      - 'scripts/build.py'
 
+permissions:
+  contents: write
+
+concurrency:
+  group: bus230-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate BUS 230 data from GTFS
+        run: python scripts/build.py --out docs/bus230.json
+      - name: Validate generated JSON
+        run: |
+          python - <<'PY'
+          import json, datetime as dt
+          from pathlib import Path
+          p = Path('docs/bus230.json')
+          data = json.loads(p.read_text(encoding='utf-8'))
+          assert data.get('schema') == 1 and data.get('line') == '230'
+          assert data.get('stops') and data.get('trips'), 'Missing stops or trips'
+          assert data.get('calendar') or data.get('exceptions'), 'Missing service calendar'
+          end = dt.datetime.strptime(data['coverage']['end'], '%Y%m%d').date()
+          if end < dt.date.today():
+              raise SystemExit(f'GTFS coverage expired on {end}; refusing to publish stale data')
+          print(f'Valid BUS230 JSON: {len(data["stops"])} stops, {len(data["trips"])} trips; coverage ends {end}')
+          PY
+      - name: Commit updated data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/bus230.json
+          if git diff --cached --quiet; then
+            echo 'No data changes'
+          else
+            git commit -m 'Update BUS 230 timetable data'
+            git push
+          fi
