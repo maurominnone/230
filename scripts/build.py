@@ -20,7 +20,7 @@ def convert(src, out):
             if s['trip_id'] in trips:
                 tripstops[s['trip_id']].append((int(s['stop_sequence']),s['stop_id'],s.get('departure_time') or s.get('arrival_time')))
         used={stop for seq in tripstops.values() for _,stop,_ in seq}
-        stops={s['stop_id']:{'id':s['stop_id'],'name':s['stop_name']} for s in rows(z,'stops.txt') if s['stop_id'] in used}
+        stops={s['stop_id']:{'id':s['stop_id'],'name':s['stop_name'], 'lat':float(s['stop_lat']) if s.get('stop_lat') else None, 'lon':float(s['stop_lon']) if s.get('stop_lon') else None} for s in rows(z,'stops.txt') if s['stop_id'] in used}
         cal={c['service_id']:c for c in rows(z,'calendar.txt')} if 'calendar.txt' in z.namelist() else {}
         exceptions=defaultdict(dict)
         if 'calendar_dates.txt' in z.namelist():
@@ -36,11 +36,28 @@ def convert(src, out):
             if not seq: continue
             outputtrips.append({'id':tid,'service':t['service_id'],'direction':t.get('direction_id','0'),'headsign':t.get('trip_headsign',''),'calls':[[stop,time] for _,stop,time in seq if time]})
         if not outputtrips: raise ValueError('Nessun orario per la 230')
+        # GTFS shapes.txt: geometria opzionale, solo shapes associati alla linea.
+        shapes={}
+        if 'shapes.txt' in z.namelist():
+            shapeids={t.get('shape_id') for t in trips.values() if t.get('shape_id')}
+            points=defaultdict(list)
+            for point in rows(z,'shapes.txt'):
+                sid=point.get('shape_id')
+                if sid in shapeids:
+                    points[sid].append((int(point['shape_pt_sequence']),float(point['shape_pt_lat']),float(point['shape_pt_lon'])))
+            # Un tracciato rappresentativo per ciascun capolinea, evitando duplicati.
+            for trip in outputtrips:
+                original=trips[trip['id']]
+                sid=original.get('shape_id')
+                dest=trip['headsign'].strip().lower()
+                if sid and sid in points and dest not in shapes:
+                    ordered=sorted(points[sid]); shapes[dest]=[[lat,lon] for _,lat,lon in ordered]
+
         dates=[]
         dates += [x for c in calendars.values() for x in (c['start'],c['end'])]
         dates += list(exceptions.keys())
         if not dates: raise ValueError('GTFS senza copertura calendario verificabile')
-        doc={'schema':1,'line':'230','source':URL,'generated_at':dt.datetime.now(dt.timezone.utc).isoformat(),'coverage':{'start':min(dates),'end':max(dates)},'stops':list(stops.values()),'trips':outputtrips,'calendar':calendars,'exceptions':exceptions}
+        doc={'schema':1,'line':'230','source':URL,'generated_at':dt.datetime.now(dt.timezone.utc).isoformat(),'coverage':{'start':min(dates),'end':max(dates)},'stops':list(stops.values()),'trips':outputtrips,'calendar':calendars,'exceptions':exceptions,'shapes':shapes}
         os.makedirs(os.path.dirname(os.path.abspath(out)),exist_ok=True)
         with open(out+'.tmp','w',encoding='utf-8') as f: json.dump(doc,f,ensure_ascii=False,separators=(',',':'))
         os.replace(out+'.tmp',out)
