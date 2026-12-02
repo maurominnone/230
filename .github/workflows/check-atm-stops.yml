@@ -43,12 +43,19 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/atm_current.json docs/atm_coverage_report.json
+          git add docs/atm_current.json docs/atm_coverage_report.json docs/atm_verified_partial.json
           if git diff --cached --quiet; then
             echo 'Nessuna modifica ai dati ATM'
             exit 0
           fi
           git commit -m 'Update verified ATM 230 stop timetables'
+          # Il convertitore modifica anche il JSON parziale.
+          # I tre file generati sono ora tutti inclusi nel commit: il rebase richiede un albero pulito.
+          if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+            echo 'Sono rimaste modifiche tracciate non incluse nel commit: pubblicazione interrotta.'
+            git status --short
+            exit 1
+          fi
           for attempt in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
