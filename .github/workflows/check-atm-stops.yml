@@ -5,11 +5,16 @@ on:
     - cron: '20 6,17 * * *'
 permissions:
   contents: write
+concurrency:
+  group: bus230-atm-update
+  cancel-in-progress: false
 jobs:
   check-atm:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,7 +44,24 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/atm_current.json docs/atm_coverage_report.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Update verified ATM 230 stop timetables'
-            git push
+          if git diff --cached --quiet; then
+            echo 'Nessuna modifica ai dati ATM'
+            exit 0
           fi
+          git commit -m 'Update verified ATM 230 stop timetables'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo 'Conflitto sui dati: pubblicazione interrotta per sicurezza.'
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo 'Dati ATM pubblicati correttamente'
+              exit 0
+            fi
+            echo "Repository aggiornato durante il push: nuovo tentativo ${attempt}/3"
+            sleep 3
+          done
+          echo 'Pubblicazione non riuscita dopo tre tentativi'
+          exit 1
