@@ -1,0 +1,33 @@
+name: Verifica prospetti ATM 230
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 6,17 * * *'
+permissions:
+  contents: read
+jobs:
+  check-atm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dipendenze lettura PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install 'pdfplumber>=0.11,<1'
+      - name: Verifica le 31 fermate senza modificare il JSON operativo
+        run: |
+          python scripts/collect_atm.py --catalog data/stop_catalog.json --out docs/atm_verified_partial.json --report docs/atm_coverage_report.json
+      - name: Carica rapporto e dati parziali negli artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atm-230-verifica
+          path: |
+            docs/atm_verified_partial.json
+            docs/atm_coverage_report.json
+          if-no-files-found: warn
+          retention-days: 30
