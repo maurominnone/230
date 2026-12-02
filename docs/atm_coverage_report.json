@@ -1,0 +1,165 @@
+{
+  "line": "230",
+  "minimum_effective_date": "2026-11-30",
+  "checked_codes": 31,
+  "verified_codes": 1,
+  "unverified_codes": 30,
+  "verified_by_direction": {
+    "milano": 1,
+    "basiglio": 0
+  },
+  "unverified": [
+    {
+      "stop_code": "11132",
+      "stop_name": "p.za abbiategrasso m2",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "13367",
+      "stop_name": "Via Grandi Via Buozzi (Rozzano)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "13398",
+      "stop_name": "Via Grandi Via Buozzi (Rozzano)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16292",
+      "stop_name": "Via Grandi V.le Toscana (Rozzano)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16293",
+      "stop_name": "Via Manzoni (Ospedale)(Rozzano)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16294",
+      "stop_name": "Via Vivaldi Via Manzoni (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16295",
+      "stop_name": "Via Vivaldi Via Verdi (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16296",
+      "stop_name": "Via Visconti Via Porta (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16297",
+      "stop_name": "Via Manzoni Via Visconti (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16298",
+      "stop_name": "Via Manzoni Via Vivaldi (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16299",
+      "stop_name": "Via Longobardi Via Giotto (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16300",
+      "stop_name": "Via Longobardi Via Visconti (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16301",
+      "stop_name": "Via Visconti Via Del Maino (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16302",
+      "stop_name": "BASIGLIO (Don Coira)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16303",
+      "stop_name": "Via Visconti Via Del Maino (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16304",
+      "stop_name": "Via Longobardi Via Visconti (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16305",
+      "stop_name": "Via Longobardi Via Giotto (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16306",
+      "stop_name": "Via Manzoni Via Vivaldi (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16307",
+      "stop_name": "Via Manzoni Via Visconti (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16308",
+      "stop_name": "Via Visconti Via Porta (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16309",
+      "stop_name": "Via Vivaldi Via Verdi (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16310",
+      "stop_name": "Via Vivaldi Via Manzoni (Basiglio)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16312",
+      "stop_name": "Via Grandi V.le Toscana (Rozzano)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16752",
+      "stop_name": "Via G.Rossa Via Cooperazione (Rozzano)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16756",
+      "stop_name": "Via G.Rossa Via Cooperazione (Rozzano)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16843",
+      "stop_name": "p.za abbiategrasso m2",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16906",
+      "stop_name": "via dei missaglia via saponaro",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16907",
+      "stop_name": "via dei missaglia (scuola santarosa)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16908",
+      "stop_name": "via dei missaglia (scuola santarosa)",
+      "reason": "non disponibile tra i PDF locali"
+    },
+    {
+      "stop_code": "16909",
+      "stop_name": "via dei missaglia via saponaro",
+      "reason": "non disponibile tra i PDF locali"
+    }
+  ],
+  "operational_json_overwritten": false,
+  "note": "Gli orari sono per singola fermata. Non identificano le corse GTFS. Non pubblicare come docs/bus230.json."
+}
