@@ -24,11 +24,25 @@ URL_FMT = 'https://orari.atm.it/230_{code}.pdf'
 
 def extract_pdf(raw, code, min_date):
     import pdfplumber
+    # Some ATM stops produce multi-page PDFs. Accept them only when exactly
+    # one page visibly contains the requested stop code AND timetable header.
+    # Never merge two independent timetables (e.g. distinct directions).
     with pdfplumber.open(io.BytesIO(raw)) as pdf:
-        if len(pdf.pages) != 1:
-            raise ValueError(f'numero pagine inatteso: {len(pdf.pages)}')
-        page = pdf.pages[0]
-        text = page.extract_text() or ''
+        page_texts=[p.extract_text() or '' for p in pdf.pages]
+        if len(page_texts)>5:raise ValueError(f'PDF troppo lungo: {len(page_texts)} pagine')
+        matches=[i for i,t in enumerate(page_texts)
+                 if re.search(r'(?m)^\s*'+re.escape(code)+r'\s*$', t)
+                 and re.search(r'Orario\s+in\s+vigore',t,re.I)
+                 and re.search(r'(?m)^\s*230\s*$',t)]
+        if len(matches)!=1:
+            raise ValueError(f'prospetto ambiguo su {len(page_texts)} pagine: {len(matches)} pagine corrispondenti')
+        selected_page=matches[0]
+        text=page_texts[selected_page]
+        other_tables=[i for i,t in enumerate(page_texts) if i!=selected_page
+                      and re.search(r'Orario\s+in\s+vigore',t,re.I)
+                      and re.search(r'(?m)^\s*230\s*$',t)]
+        if other_tables:
+            raise ValueError(f'prospetto multipagina con altre tabelle ATM: {other_tables}')
     if not re.search(r'(?m)^\s*230\s*$', text):
         raise ValueError('linea 230 non confermata')
     date = re.search(r'Orario\s+in\s+vigore\s+(?:dal|il)\s+(\d{2}/\d{2}/\d{4})',text,re.I)
@@ -47,7 +61,7 @@ def extract_pdf(raw, code, min_date):
     # Use positional text because each hour is repeated in three side-by-side columns.
     with tempfile.NamedTemporaryFile(suffix='.pdf') as tmp:
         tmp.write(raw);tmp.flush()
-        layout = subprocess.check_output(['pdftotext','-layout',tmp.name,'-'],text=True,timeout=15)
+        layout = subprocess.check_output(['pdftotext','-f',str(selected_page+1),'-l',str(selected_page+1),'-layout',tmp.name,'-'],text=True,timeout=15)
     output={d:[] for d in DAYS}
     for line in layout.splitlines():
         if line.strip().startswith('Note:'): break
