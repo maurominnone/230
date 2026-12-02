@@ -1,39 +1,44 @@
-# BUS 230 — GitHub + Scriptable
+# BUS 230 - verifica automatica dei prospetti ATM
 
-App personale per consultare **orari programmati** della linea ATM 230, non orari in tempo reale.
+## Risultato verificato con i documenti disponibili (2 dicembre 2026)
 
-## Installazione GitHub (una sola volta)
+- Fermate catalogate dal JSON storico: **31** (identificativi GTFS distinti).
+- PDF aggiornati acquisiti e controllati localmente: **1** (fermata 18558, Via Manzoni Ospedale, verso Milano, valido dal 30/11/2026).
+- Orari verificati per la fermata 18558: **50 lun-ven, 28 sabato, 10 festivi**.
+- Fermate non ancora verificate: **30**. Non si presume che i rispettivi indirizzi PDF siano tutti pubblicati.
+- Il vecchio `bus230.json` non e' stato alterato. **Non sostituirlo con `atm_verified_partial.json`**: i formati sono diversi e manca la ricostruzione delle corse complete.
 
-1. Crea un repository GitHub **pubblico** (es. `bus230`).
-2. Carica **tutti** i file e le cartelle di questo ZIP nella radice del repository, inclusa `.github/workflows/update.yml` (la cartella `.github` è nascosta su alcuni sistemi).
-3. Vai in **Settings → Actions → General → Workflow permissions** e seleziona **Read and write permissions**; salva.
-4. Apri **Actions → Aggiorna orari BUS 230 → Run workflow**. Aspetta il completamento: deve comparire `docs/bus230.json`. Se il download fallisce, apri il log: non verranno inventati orari.
-5. Vai in **Settings → Pages → Build and deployment**, seleziona **Deploy from a branch**, branch `main`, cartella `/docs`, poi salva.
-6. Verifica nel browser `https://TUO-USERNAME.github.io/bus230/bus230.json` (sostituisci username e nome repository).
-7. Apri `BUS230.js` e modifica **solo** `DATA_URL` con quell'indirizzo. Incolla il codice in un nuovo script Scriptable.
-8. Avvia BUS230: usa il menu iniziale per cambiare direzione e fermata, poi apri gli orari. Puoi aggiungere un widget Scriptable che usa lo stesso script.
+## File del pacchetto
 
-## Aggiornamenti
+- `scripts/collect_atm.py`: ricerca PDF ATM per i codici di fermata, con download parallelo limitato, data minima, validazione codice/linea/direzione e lettura delle tre colonne.
+- `data/stop_catalog.json`: 31 codici e nomi fermata dal vecchio file GTFS (solo catalogo di partenza).
+- `.github/workflows/check-atm-stops.yml`: nuova verifica su GitHub Actions due volte al giorno e a richiesta; pubblica **solo artifact scaricabili**, senza commit automatici o sovrascritture del JSON Scriptable.
+- `docs/atm_verified_partial.json`, `docs/atm_coverage_report.json`: **esempio verificato in locale** con l'unico PDF disponibile.
+- `data/230_18558.pdf`: prospetto ufficiale ATM fornito dall'utente, usato nel test.
 
-GitHub Actions tenta di aggiornare l'archivio due volte al giorno (UTC). L'app scarica il JSON all'avvio, con cache di 6 ore, e lo conserva offline. Il pulsante di aggiornamento è nel menu iniziale. GitHub non può rendere validi dati GTFS che non sono stati pubblicati.
+## Installazione su GitHub
 
-## Limiti e qualità dei dati
+1. Aprire repository `maurominnone/230`.
+2. Caricare i tre file nei **rispettivi percorsi**: `scripts/collect_atm.py`, `data/stop_catalog.json`, `.github/workflows/check-atm-stops.yml`.
+3. Andare in **Actions -> Verifica prospetti ATM 230 -> Run workflow -> main**.
+4. Aprire l'esecuzione completata. Sotto **Artifacts**, scaricare `atm-230-verifica`.
+5. Leggere `atm_coverage_report.json`: se `verified_codes` e' minore di 31, la copertura resta incompleta. Le ragioni per ciascun codice sono elencate in `unverified`.
 
-- Fonte: GTFS Comune di Milano / AMAT: https://dati.comune.milano.it/gtfs.zip (attribuzione CC BY 4.0).
-- La copertura pubblicata al 30/11/2026 è fino al 30/11/2026: se non viene pubblicato un nuovo feed, l'app mostra **orari non disponibili**, anziché orari inventati.
-- Gli orari sono **programmati**: non sono GPS o previsioni real-time.
-- Festività: vengono applicati `calendar.txt` e `calendar_dates.txt`, inclusi servizi eccezionali presenti nel feed. Avvisi operativi non presenti nel GTFS richiedono consultazione ATM.
-- L'interfaccia usa i menu nativi di Scriptable per scegliere direzione e fermata; riapri lo script per modificarle. Le etichette delle direzioni sono quelle fornite dal GTFS.
-- Se il repository è privato, GitHub Pages potrebbe non essere accessibile senza autenticazione: usa un repository pubblico per questa prova.
+La prima esecuzione remota puo' confermare altri PDF: **non e' stato possibile provarla dalla sessione locale**, che non dispone di accesso internet dai processi Python. Il workflow non garantisce che l'indirizzo `https://orari.atm.it/230_<codice>.pdf` esista per ogni codice. E' una convenzione candidata da verificare: gli errori sono registrati, non occultati.
 
-## Test locale convertitore
+## Verifica offline
 
-`python3 scripts/build.py --zip /percorso/gtfs.zip --out docs/bus230.json`
+```sh
+python -m pip install pdfplumber
+# richiede anche il comando pdftotext (pacchetto poppler-utils)
+python scripts/collect_atm.py --catalog data/stop_catalog.json --pdf-dir data --no-network --out docs/atm_verified_partial.json --report docs/atm_coverage_report.json
+```
 
-Il workflow non pubblica dati incompleti: in caso di errore mantiene l'ultimo JSON valido, che può però diventare scaduto.
+## Limiti da mantenere espliciti
 
-## Monitoraggio aggiuntivo: Comune di Basiglio
-
-Il workflow controlla anche la pagina ufficiale [orari bus del Comune di Basiglio](https://www.comune.basiglio.mi.it/area_letturaNotizia/637588/pagsistema.html) mediante `scripts/check_basiglio.py`. Pubblica il risultato in `docs/basiglio_updates.json`, letto automaticamente da Scriptable. Il controllo segnala le modifiche alla comunicazione e ai collegamenti degli orari, senza sostituire automaticamente i dati GTFS: **una variazione del sito non è necessariamente una variazione delle corse**. Se il sito non risponde, il controllo mostra un errore invece di dichiarare gli orari aggiornati. È un monitoraggio della pagina indicata, non di tutto il sito comunale. Se il Comune sposta le notizie su una nuova pagina, aggiornare `URL` nello script.
-
-La prima esecuzione registra una base di confronto; gli avvisi di modifica compaiono solo dai controlli successivi. La pianificazione GitHub Actions non è garantita al minuto.
+- I PDF riportano **passaggi per fermata**: non identificano con sicurezza quali passaggi facciano parte della stessa corsa, come invece `trips/calls` nel GTFS. Non creare trip_id fittizi.
+- Le partenze con `*` e `^` dipendono dalle scuole o da deviazioni. Le note originali sono conservate, non rimosse automaticamente.
+- 7 dicembre 2026: il Comune di Basiglio segnala orario del sabato e possibile soppressione corse scolastiche; 8 dicembre: orario festivo. Queste comunicazioni sono **avvisi**, non regole automatiche integrate nel JSON finche' le eccezioni non saranno confermate nelle fonti.
+- Passaggi dopo mezzanotte, es. 00:13 nella colonna del sabato, richiedono un criterio di attribuzione al giorno di servizio prima di diventare un calendario automatico.
+- Un PDF senza data di fine dichiarata non equivale a prova di validita' perpetua; prima dell'utilizzo occorre controllare le nuove comunicazioni e l'entrata in vigore delle versioni successive.
+- Nessuna modifica dell'app Scriptable o del file operativo `docs/bus230.json` e' inclusa in questo pacchetto.
