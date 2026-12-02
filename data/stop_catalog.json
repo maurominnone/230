@@ -1,0 +1,130 @@
+{
+  "line": "230",
+  "source": "archivio GTFS storico BUS230 verificato",
+  "stops": [
+    {
+      "id": "16752",
+      "name": "Via G.Rossa Via Cooperazione (Rozzano)"
+    },
+    {
+      "id": "16756",
+      "name": "Via G.Rossa Via Cooperazione (Rozzano)"
+    },
+    {
+      "id": "18558",
+      "name": "Via Manzoni (Ospedale)(Rozzano)"
+    },
+    {
+      "id": "11132",
+      "name": "p.za abbiategrasso m2"
+    },
+    {
+      "id": "16843",
+      "name": "p.za abbiategrasso m2"
+    },
+    {
+      "id": "16906",
+      "name": "via dei missaglia via saponaro"
+    },
+    {
+      "id": "16907",
+      "name": "via dei missaglia (scuola santarosa)"
+    },
+    {
+      "id": "16908",
+      "name": "via dei missaglia (scuola santarosa)"
+    },
+    {
+      "id": "16909",
+      "name": "via dei missaglia via saponaro"
+    },
+    {
+      "id": "13367",
+      "name": "Via Grandi Via Buozzi (Rozzano)"
+    },
+    {
+      "id": "13398",
+      "name": "Via Grandi Via Buozzi (Rozzano)"
+    },
+    {
+      "id": "16292",
+      "name": "Via Grandi V.le Toscana (Rozzano)"
+    },
+    {
+      "id": "16293",
+      "name": "Via Manzoni (Ospedale)(Rozzano)"
+    },
+    {
+      "id": "16294",
+      "name": "Via Vivaldi Via Manzoni (Basiglio)"
+    },
+    {
+      "id": "16295",
+      "name": "Via Vivaldi Via Verdi (Basiglio)"
+    },
+    {
+      "id": "16296",
+      "name": "Via Visconti Via Porta (Basiglio)"
+    },
+    {
+      "id": "16297",
+      "name": "Via Manzoni Via Visconti (Basiglio)"
+    },
+    {
+      "id": "16298",
+      "name": "Via Manzoni Via Vivaldi (Basiglio)"
+    },
+    {
+      "id": "16299",
+      "name": "Via Longobardi Via Giotto (Basiglio)"
+    },
+    {
+      "id": "16300",
+      "name": "Via Longobardi Via Visconti (Basiglio)"
+    },
+    {
+      "id": "16301",
+      "name": "Via Visconti Via Del Maino (Basiglio)"
+    },
+    {
+      "id": "16302",
+      "name": "BASIGLIO (Don Coira)"
+    },
+    {
+      "id": "16303",
+      "name": "Via Visconti Via Del Maino (Basiglio)"
+    },
+    {
+      "id": "16304",
+      "name": "Via Longobardi Via Visconti (Basiglio)"
+    },
+    {
+      "id": "16305",
+      "name": "Via Longobardi Via Giotto (Basiglio)"
+    },
+    {
+      "id": "16306",
+      "name": "Via Manzoni Via Vivaldi (Basiglio)"
+    },
+    {
+      "id": "16307",
+      "name": "Via Manzoni Via Visconti (Basiglio)"
+    },
+    {
+      "id": "16308",
+      "name": "Via Visconti Via Porta (Basiglio)"
+    },
+    {
+      "id": "16309",
+      "name": "Via Vivaldi Via Verdi (Basiglio)"
+    },
+    {
+      "id": "16310",
+      "name": "Via Vivaldi Via Manzoni (Basiglio)"
+    },
+    {
+      "id": "16312",
+      "name": "Via Grandi V.le Toscana (Rozzano)"
+    }
+  ]
+}
