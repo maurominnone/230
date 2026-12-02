@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-02T09:48:36.388851+00:00",
+  "line": "230",
+  "sources": {
+    "atm_stop_18558_pdf": {
+      "url": "https://orari.atm.it/230_18558.pdf",
+      "ok": true,
+      "sha256": "701888f3d223918ddaf3abad465a33ef891e0d1b1487a9c21f1d37ab4484da23",
+      "bytes": 33430,
+      "content_type": "application/pdf",
+      "resolved_url": "https://orari.atm.it/230_18558.pdf",
+      "effective_dates_found": [
+        "30/11/2026"
+      ]
+    },
+    "milan_gtfs": {
+      "url": "https://dati.comune.milano.it/gtfs.zip",
+      "ok": true,
+      "sha256": "a6b935bed6b414e55dc635ae85321c5fe11aa69a4703c986753dbf9c025a40a6",
+      "bytes": 27483517,
+      "content_type": "application/zip",
+      "resolved_url": "https://dati.comune.milano.it/gtfs.zip"
+    },
+    "autoguidovie_lines": {
+      "url": "https://milanosudovest.autoguidovie.it/it/l/linee-milano-so/index",
+      "purpose": "manual review of service notices; not parsed into timetable"
+    },
+    "autoguidovie_notices": {
+      "url": "https://milanosudovest.autoguidovie.it/it/l/news/index",
+      "purpose": "manual review of service notices; not parsed into timetable"
+    }
+  },
+  "timetable_status": "expired",
+  "notes": [
+    "The PDF is not automatically converted to trip-by-trip departures.",
+    "7 Dec 2026: Comune di Basiglio reports Saturday service; school trips require confirmation.",
+    "8 Dec 2026: Comune di Basiglio reports holiday service."
+  ],
+  "existing_gtfs_coverage": {
+    "start": "20261026",
+    "end": "20261130"
+  }
+}
