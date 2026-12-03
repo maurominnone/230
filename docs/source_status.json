@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T10:18:32.839165+00:00",
+  "checked_at": "2026-12-03T19:56:28.911418+00:00",
   "line": "230",
   "sources": {
     "atm_stop_18558_pdf": {
@@ -30,14 +30,14 @@
       "purpose": "manual review of service notices; not parsed into timetable"
     }
   },
-  "timetable_status": "expired",
+  "timetable_status": "not_verified_against_new_atm_pdf",
   "notes": [
     "The PDF is not automatically converted to trip-by-trip departures.",
     "7 Dec 2026: Comune di Basiglio reports Saturday service; school trips require confirmation.",
     "8 Dec 2026: Comune di Basiglio reports holiday service."
   ],
   "existing_gtfs_coverage": {
-    "start": "20261026",
-    "end": "20261130"
+    "start": "20261201",
+    "end": "20270103"
   }
 }
