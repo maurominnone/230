@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T14:40:39.733786+00:00",
+  "checked_at": "2026-12-30T23:58:22.805929+00:00",
   "line": "230",
   "sources": {
     "atm_stop_18558_pdf": {
@@ -16,8 +16,8 @@
     "milan_gtfs": {
       "url": "https://dati.comune.milano.it/gtfs.zip",
       "ok": true,
-      "sha256": "a6b935bed6b414e55dc635ae85321c5fe11aa69a4703c986753dbf9c025a40a6",
-      "bytes": 27483517,
+      "sha256": "6994a2d850aceb5eaae4ae970c4e5347c71473498fa3ece204c79060ffb46182",
+      "bytes": 35222271,
       "content_type": "application/zip",
       "resolved_url": "https://dati.comune.milano.it/gtfs.zip"
     },
@@ -37,7 +37,7 @@
     "8 Dec 2026: Comune di Basiglio reports holiday service."
   ],
   "existing_gtfs_coverage": {
-    "start": "20261201",
-    "end": "20270103"
+    "start": "20261230",
+    "end": "20270203"
   }
 }
